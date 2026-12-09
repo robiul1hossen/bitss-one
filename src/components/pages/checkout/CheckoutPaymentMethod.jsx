@@ -7,9 +7,9 @@ import { useCountry } from "@/context/CountryContext";
 import { isPaypalSupported } from "@/data/paypalSupportedCurrency";
 
 // TODO: LIVE TRANSITION - Check supported tokens before going live:
-// Currently CryptoCheckoutInner only supports "SOL" and "SPUMP".
-// "USFF" and "USDC" are placeholders here without active SPL transfer handling in CryptoCheckoutInner.
-// When time to go live, either implement their contract/mint addresses and handler in CryptoCheckoutInner, or temporarily disable/hide USFF and USDC.
+// Currently CryptoCheckout only supports "SOL" and "SPUMP".
+// "USFF" and "USDC" are placeholders here without active SPL transfer handling in CryptoCheckout.
+// When time to go live, either implement their contract/mint addresses and handler in CryptoCheckout, or temporarily disable/hide USFF and USDC.
 const cryptoMethods = [
   {
     id: "spump",
@@ -181,7 +181,9 @@ export default function CheckoutPaymentMethod({
                   className="w-5 h-5 object-cover"
                 />
                 <div className="flex items-center gap-1">
-                  <h2 className="font-semibold text-lg sm:text-xl">{method.label}</h2>
+                  <h2 className="font-semibold text-lg sm:text-xl">
+                    {method.label}
+                  </h2>
                 </div>
               </div>
             );

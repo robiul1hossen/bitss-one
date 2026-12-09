@@ -394,7 +394,7 @@ export default function Checkout() {
         }
 
         router.push(
-          `/checkout/crypto-payment?order_id=${data?.order?.id}&order_number=${data?.order?.order_number}&crypto=${cryptoCurrency}&amount=${data?.crypto?.payment_amount}`,
+          `/checkout/crypto-payment?order_id=${data?.order?.id}&order_number=${data?.order?.order_number}&crypto=${cryptoCurrency}&amount=${data?.crypto?.payment_amount}&rate=${data?.crypto?.crypto_rate}`,
         );
       } catch (err) {
         setCryptoError(err.message);

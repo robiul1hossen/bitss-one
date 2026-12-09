@@ -1,12 +1,24 @@
 import { money } from "@/utils/money";
-import { Coins, RefreshCw } from "lucide-react";
+import { Coins, CoinsIcon, RefreshCw } from "lucide-react";
 import React from "react";
+
+const formatTokenRate = (value, currency) => {
+  if (value == null || !Number.isFinite(Number(value))) return "…";
+  const num = Number(value);
+  if (num >= 0.01 || num === 0) return money(num, currency);
+  const formatted = num.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 6,
+  });
+  return currency ? `${currency}${formatted}` : formatted;
+};
 
 export default function TokenBreakdown({
   fiat,
   fiatCurrency,
   crypto,
   amountText,
+  rate,
 }) {
   const isSpump = crypto?.toUpperCase() === "SPUMP";
   const numFiat = Number(fiat) || 0;
@@ -26,6 +38,7 @@ export default function TokenBreakdown({
           ],
           ["Pay With", crypto, Coins],
           ["Network", "Solana", RefreshCw],
+          ["Token Rate", formatTokenRate(rate, fiatCurrency), CoinsIcon],
         ].map(([label, value, Icon]) => (
           <div
             key={label}

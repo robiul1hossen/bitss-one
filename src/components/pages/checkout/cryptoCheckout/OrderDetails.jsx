@@ -27,20 +27,23 @@ export default function OrderDetails({
           Order Details
         </p>
         <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-base font-semibold leading-tight text-white">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm lg:text-base font-medium lg:font-semibold leading-tight text-white">
               {productName}
             </p>
+
             <span className="mt-1.5 inline-flex items-center rounded-full bg-(--brand-pill) px-2 py-0.5 text-[11px] text-gray-700">
               Order {orderNumber}
             </span>
           </div>
-          <div className="text-right w-32">
+
+          <div className="shrink-0 text-right">
             <p className="text-lg font-bold text-white">
               {money(netPrice, fiatCurrency)}
             </p>
+
             {isSpump && (
-              <span className="inline-block w-full text-[10.5px] font-medium text-emerald-200 bg-white/20 px-2 py-0.5 rounded-full">
+              <span className="mt-1 inline-flex max-w-24 justify-center rounded-full bg-white/20 px-2 py-1 text-[10px] font-medium leading-tight text-emerald-200">
                 30% SPUMP OFF
               </span>
             )}
