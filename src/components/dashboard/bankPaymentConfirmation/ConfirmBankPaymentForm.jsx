@@ -1,4 +1,3 @@
-import { Separator } from "@/components/ui/separator";
 import { useAuth } from "@/context/AuthContext";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Building2, Check, Copy, Loader2, UploadCloud, X } from "lucide-react";
@@ -28,6 +27,11 @@ export default function ConfirmBankPaymentForm({
     confirmed: false,
   });
 
+  // true when the selected file is a PDF
+  const isPdf =
+    bankFormData.document?.type === "application/pdf" ||
+    bankFormData.document?.name?.toLowerCase().endsWith(".pdf");
+
   const handleCopyAccount = async (text) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -41,7 +45,7 @@ export default function ConfirmBankPaymentForm({
   const validate = (name, value) => {
     switch (name) {
       case "transaction_id":
-        return !value.trim() ? "Required" : "";
+        return "";
       case "payment_date":
         return !value ? "Required" : "";
       case "amount":
@@ -86,16 +90,20 @@ export default function ConfirmBankPaymentForm({
   const handleFileChange = (event) => {
     const file = event.target.files[0];
     if (file) {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+
       const localUrl = URL.createObjectURL(file);
       setPreviewUrl(localUrl);
       setBankFormData((prev) => ({
         ...prev,
         document: file,
       }));
+      setErrors((prev) => ({ ...prev, document: "" }));
     }
   };
 
   const handleRemove = () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
     if (inputRef.current) inputRef.current.value = "";
     setBankFormData((prev) => ({ ...prev, document: null }));
@@ -105,7 +113,9 @@ export default function ConfirmBankPaymentForm({
     mutationFn: async (payload) => {
       const formData = new FormData();
       formData.append("order_id", orderData?.id);
-      formData.append("transaction_id", payload.transaction_id);
+      if (payload.transaction_id?.trim()) {
+        formData.append("transaction_id", payload.transaction_id.trim());
+      }
       formData.append("payment_date", payload.payment_date);
       formData.append("amount", payload.amount);
       if (payload.document) {
@@ -240,7 +250,7 @@ export default function ConfirmBankPaymentForm({
       <form className="space-y-2.5" onSubmit={handleSubmit}>
         <div>
           <label className="block text-[10.5px] font-bold text-slate-600 uppercase tracking-wider mb-0.5">
-            Transaction ID <span className="text-red-600">*</span>
+            Transaction ID
           </label>
           <input
             name="transaction_id"
@@ -306,18 +316,33 @@ export default function ConfirmBankPaymentForm({
             ref={inputRef}
             onChange={handleFileChange}
             type="file"
+            accept="image/*,application/pdf"
             className="hidden"
           />
 
           {previewUrl ? (
             <div className="relative border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
-              <Image
-                width={600}
-                height={300}
-                src={previewUrl}
-                alt="Receipt Preview"
-                className="w-full h-24 object-cover"
-              />
+              {isPdf ? (
+                <div className="relative h-32 w-full">
+                  {/* pointer-events-none so the preview behaves like a static image */}
+                  <iframe
+                    src={`${previewUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+                    title="Receipt Preview"
+                    className="w-full h-full border-0 pointer-events-none"
+                  />
+                  <span className="absolute bottom-1.5 left-1.5 max-w-[80%] truncate bg-slate-900/80 text-white text-[10px] font-semibold px-2 py-0.5 rounded-md">
+                    {bankFormData.document?.name || "document.pdf"}
+                  </span>
+                </div>
+              ) : (
+                <Image
+                  width={600}
+                  height={300}
+                  src={previewUrl}
+                  alt="Receipt Preview"
+                  className="w-full h-24 object-cover"
+                />
+              )}
               <button
                 type="button"
                 onClick={handleRemove}

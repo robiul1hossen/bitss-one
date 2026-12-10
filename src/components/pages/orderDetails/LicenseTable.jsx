@@ -82,15 +82,15 @@ export default function LicenseTable({ data }) {
           </div>
         </div>
 
-        {/* Desktop View: Clean Table */}
-        <div className="hidden md:block overflow-x-auto w-full">
-          <table className="w-full text-left border-collapse min-w-190">
+        {/* Desktop View: Clean Table (no scrollbar) */}
+        <div className="hidden md:block w-full">
+          <table className="w-full text-left border-collapse">
             {/* Head */}
-            <thead className="bg-slate-50/80 border-b border-slate-200/70 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <thead className="bg-slate-50/80 border-b border-slate-200/70 text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">
               <tr>
-                <th className="px-4 py-3 w-12 text-center">#</th>
+                <th className="px-3 py-3 w-10 text-center">#</th>
                 {columns.map((col) => (
-                  <th key={col.key} className="px-4 py-3 whitespace-nowrap">
+                  <th key={col.key} className="px-3 py-3">
                     {col.label}
                   </th>
                 ))}
@@ -102,35 +102,35 @@ export default function LicenseTable({ data }) {
               {data?.map((row, i) => (
                 <tr key={i} className="hover:bg-slate-50/60 transition-colors">
                   {/* Row number */}
-                  <td className="px-4 py-3.5 text-center text-xs font-mono font-medium text-slate-400">
+                  <td className="px-3 py-3.5 text-center text-xs font-mono font-medium text-slate-400">
                     {i + 1}
                   </td>
 
                   {/* Username */}
-                  <td className="px-4 py-3.5 whitespace-nowrap">
-                    <span className="font-['Outfit',sans-serif] text-[13px] font-bold text-slate-900">
+                  <td className="px-3 py-3.5">
+                    <span className="font-['Outfit',sans-serif] text-[13px] font-bold text-slate-900 break-all">
                       {row.username}
                     </span>
                   </td>
 
                   {/* Software */}
-                  <td className="px-4 py-3.5 min-w-65">
-                    <span className="block text-xs font-medium text-slate-800 whitespace-normal wrap-break-word">
+                  <td className="px-3 py-3.5">
+                    <span className="block text-xs font-medium text-slate-800 wrap-break-word">
                       {row.software}
                     </span>
                   </td>
 
                   {/* Folder */}
-                  <td className="px-4 py-3.5 whitespace-nowrap">
-                    <span className="inline-flex items-center gap-1 bg-slate-100/90 text-slate-700 text-[11px] font-mono font-medium px-2.5 py-1 rounded-md border border-slate-200/70">
-                      <Folder size={12} className="text-slate-400" />
+                  <td className="px-3 py-3.5">
+                    <span className="inline-flex items-center gap-1 bg-slate-100/90 text-slate-700 text-[11px] font-mono font-medium px-2 py-1 rounded-md border border-slate-200/70 break-all">
+                      <Folder size={12} className="text-slate-400 shrink-0" />
                       {row.folder_name}
                     </span>
                   </td>
 
                   {/* Security Key */}
-                  <td className="px-4 py-3.5 whitespace-nowrap">
-                    <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1">
+                  <td className="px-3 py-3.5">
+                    <div className="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-1">
                       <span
                         className="font-mono text-xs font-semibold text-slate-700 select-all"
                         title={row.security_key}
@@ -142,7 +142,7 @@ export default function LicenseTable({ data }) {
                       <button
                         type="button"
                         onClick={() => handleCopy(row?.security_key, i)}
-                        className="text-slate-400 hover:text-red-600 transition-colors cursor-pointer p-0.5 rounded hover:bg-slate-100"
+                        className="text-slate-400 hover:text-red-600 transition-colors cursor-pointer p-0.5 rounded hover:bg-slate-100 shrink-0"
                         title="Copy Key"
                       >
                         {copied === i ? (
@@ -158,14 +158,14 @@ export default function LicenseTable({ data }) {
                   </td>
 
                   {/* PDF Files */}
-                  <td className="px-4 py-3.5 whitespace-nowrap">
+                  <td className="px-3 py-3.5">
                     <div className="flex flex-col gap-1.5">
                       {row.pdf_files && row.pdf_files.length > 0 ? (
                         row.pdf_files.map((pdf, j) => (
                           <button
                             key={j}
                             onClick={() => handleViewPdf(row.id, pdf, j)}
-                            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-red-600 bg-red-50/80 hover:bg-red-100/80 border border-red-200/70 rounded-full px-2.5 py-1 whitespace-nowrap transition-colors cursor-pointer max-w-50 truncate"
+                            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-red-600 bg-red-50/80 hover:bg-red-100/80 border border-red-200/70 rounded-full px-2.5 py-1 transition-colors cursor-pointer max-w-36"
                             title={pdf}
                           >
                             <FileText
@@ -188,13 +188,13 @@ export default function LicenseTable({ data }) {
                   </td>
 
                   {/* Download Software */}
-                  <td className="px-4 py-3.5 whitespace-nowrap">
+                  <td className="px-3 py-3.5 whitespace-nowrap">
                     {row.software_download ? (
                       <Link
                         href={row.software_download}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[12px] font-bold text-white bg-red-600 hover:bg-red-700 active:scale-95 shadow-sm shadow-red-600/20 px-4 py-1.5 rounded-full transition-all"
+                        className="inline-flex items-center gap-1.5 text-[12px] font-bold text-white bg-red-600 hover:bg-red-700 active:scale-95 shadow-sm shadow-red-600/20 px-3.5 py-1.5 rounded-full transition-all"
                       >
                         <Download size={14} strokeWidth={2.5} />
                         Download

@@ -30,13 +30,13 @@ export const PAYMENT_METHODS = [
     icon: CreditCard,
     accent: "sky",
   },
-  // {
-  //   id: "crypto",
-  //   label: "Crypto",
-  //   desc: "SPUMP,USFF,USDC",
-  //   icon: Bitcoin,
-  //   accent: "sky",
-  // },
+  {
+    id: "crypto",
+    label: "Crypto",
+    desc: "SPUMP,USFF,USDC",
+    icon: Bitcoin,
+    accent: "sky",
+  },
 ];
 
 export const ACCENT = {
