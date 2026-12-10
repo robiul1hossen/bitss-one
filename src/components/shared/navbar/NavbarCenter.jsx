@@ -24,6 +24,7 @@ import {
   Coins,
   HardDrive,
   Loader2,
+  Lock,
   Package,
   ShieldCheck,
 } from "lucide-react";
@@ -254,6 +255,31 @@ export default function NavbarCenter() {
                         </span>
                       </div>
                       <ArrowUpRight
+                        size={14}
+                        className="text-red-300 group-hover:text-red-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all"
+                      />
+                    </Link>
+                    {/* bitss cyber security complete security products price list */}
+                    <Link
+                      href="/bitss-cyber-security-price-list"
+                      rel="noopener noreferrer"
+                      onClick={() => setProductOpen(false)}
+                      className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-rose-50/50 hover:bg-rose-50/90 border border-rose-100/80 hover:border-rose-200 hover:shadow-xs transition-all duration-150 group"
+                    >
+                      <div className="w-9 h-9 rounded-xl bg-rose-100/80 text-red-500 border border-rose-200/50 group-hover:bg-red-600 group-hover:text-white flex items-center justify-center shrink-0 transition-colors shadow-2xs">
+                        <Lock size={17} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[13px] font-bold text-slate-900 group-hover:text-rose-950 leading-tight block">
+                            All Products Price List
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-slate-500 group-hover:text-slate-600 truncate block mt-0.5">
+                          Complete Security Products Price
+                        </span>
+                      </div>
+                      <ChevronRight
                         size={14}
                         className="text-red-300 group-hover:text-red-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all"
                       />
