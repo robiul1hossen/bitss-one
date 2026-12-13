@@ -73,7 +73,7 @@ export default function RenewalSummary({
               <span className="font-mono font-semibold text-slate-800">
                 {r.renewal_number}
               </span>
-              <span className="order-last col-span-2 text-slate-500 sm:order-none sm:col-span-1">
+              <span className="order-last col-span-2 text-slate-500 sm:order-0 sm:col-span-1">
                 {formatDate(r.period_start)} → {formatDate(r.period_end)}
                 {r.paid_at && <> · Paid on {formatDate(r.paid_at)}</>}
               </span>
