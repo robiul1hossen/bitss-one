@@ -1,6 +1,5 @@
 "use client";
 import {
-  ShieldCheck,
   Package,
   Layers,
   Usb,
@@ -8,7 +7,6 @@ import {
   CheckCircle2,
   ChevronRight,
 } from "lucide-react";
-import { getBasePrice } from "@/hooks/useProductDetail";
 import { useCountry } from "@/context/CountryContext";
 import Link from "next/link";
 import { formatPrice } from "@/utils/formatPrice";
@@ -168,9 +166,9 @@ export default function ProductDetailHero({ product, selectedVariantId }) {
           </div>
 
           {/* RIGHT — Price & All Features showcase box */}
-          <div className="w-full lg:w-[420px] shrink-0 flex justify-center lg:justify-end">
+          <div className="w-full lg:w-105 shrink-0 flex justify-center lg:justify-end">
             <div className="w-full bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/50 overflow-hidden">
-              <div className="h-1.5 w-full bg-gradient-to-r from-red-600 via-red-500 to-amber-500" />
+              <div className="h-1.5 w-full bg-linear-to-r from-red-600 via-red-500 to-amber-500" />
               <div className="p-6 sm:p-7">
                 {/* Top: Icon & Starting from */}
                 <div className="flex items-center justify-between mb-4">
@@ -299,7 +297,7 @@ export default function ProductDetailHero({ product, selectedVariantId }) {
 
                 <Link
                   href="#pricing"
-                  className="flex items-center justify-center gap-2 w-full py-2 sm:py-3.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold text-[12px] sm:text-[14px] shadow-md shadow-red-600/20 active:scale-98 transition-all duration-300"
+                  className="flex items-center justify-center gap-2 w-full py-2 sm:py-3.5 rounded-lg sm:rounded-xl bg-linear-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold text-[12px] sm:text-[14px] shadow-md shadow-red-600/20 active:scale-98 transition-all duration-300"
                 >
                   View Plans <ChevronRight size={15} />
                 </Link>

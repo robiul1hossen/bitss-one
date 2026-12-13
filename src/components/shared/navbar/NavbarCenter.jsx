@@ -261,7 +261,7 @@ export default function NavbarCenter() {
                     </Link>
                     {/* bitss cyber security complete security products price list */}
                     <Link
-                      href="/bitss-cyber-security-price-list"
+                      href="/all-products-price-list"
                       rel="noopener noreferrer"
                       onClick={() => setProductOpen(false)}
                       className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-rose-50/50 hover:bg-rose-50/90 border border-rose-100/80 hover:border-rose-200 hover:shadow-xs transition-all duration-150 group"

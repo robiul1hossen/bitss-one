@@ -23,8 +23,6 @@ const columns = [
 ];
 
 export default function LicenseTable({ data }) {
-  console.log(data);
-
   const [loading, setLoading] = useState(null);
   const [copied, setCopied] = useState(null);
 
