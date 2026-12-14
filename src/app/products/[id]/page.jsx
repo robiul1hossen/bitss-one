@@ -116,7 +116,7 @@ export default function ProductDetailPage() {
                 Products
               </Link>
               <span>/</span>
-              <span className="text-slate-700 font-medium truncate max-w-[200px]">
+              <span className="text-slate-700 font-medium truncate max-w-50">
                 {product.name}
               </span>
             </div>

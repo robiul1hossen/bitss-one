@@ -223,7 +223,7 @@ export default function ProductDetailPricing({
                       <button
                         key={group.variantId}
                         onClick={() => handleTabChange(group)}
-                        className={`flex-1 min-w-[130px] py-3 px-4 rounded-xl text-center transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 ${
+                        className={`flex-1 min-w-32.5 py-3 px-4 rounded-xl text-center transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 ${
                           isActive
                             ? "bg-red-600 text-white shadow-md shadow-red-600/20"
                             : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"

@@ -46,30 +46,27 @@ export default function HomePage() {
         }
       `}</style>
 
-      {/* ── HERO ───────────────────────────────────────────────────────── */}
+      {/* HERO  */}
       <Hero />
 
-      {/* ── THREAT TICKER ──────────────────────────────────────────────── */}
+      {/* TICKER  */}
       <ThreatTicker />
 
-      {/* ── CORE SERVICES HEADER ───────────────────────────────────────── */}
+      {/* CORE HEADER  */}
       <CoreServicesHeader />
 
-      {/* ── CORE SERVICES CARDS ────────────────────────────────────────── */}
+      {/*CORE CARDS  */}
       <CoreServices />
 
-      {/* ── ECOSYSTEM ──────────────────────────────────────────────────── */}
-      {/* <Ecosystem /> */}
-
-      {/* ── PRODUCTS ───────────────────────────────────────────────────── */}
+      {/* PRODUCTS  */}
       <Products />
 
-      {/* ── WHY BITSS STRIP ────────────────────────────────────────────── */}
+      {/* WHY STRIP  */}
       <WhyBitss />
-      {/* ── BUNDLES ────────────────────────────────────────────────────── */}
+      {/* BUNDLES  */}
       <BundleOffers />
 
-      {/* ── TESTIMONIALS ───────────────────────────────────────────────── */}
+      {/* TESTIMONIALS  */}
       <Testimonials />
 
       <CTA />

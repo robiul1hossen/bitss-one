@@ -9,6 +9,7 @@ import {
   Globe,
   HardDrive,
   Loader2,
+  Lock,
   Package,
   ShieldCheck,
   X,
@@ -179,6 +180,20 @@ export default function MobileNav({ menuOpen, setMenuOpen }) {
                     BITSS Crypto Security - Insights & Audits
                   </span>
                   <ArrowUpRight size={14} className="text-red-400 shrink-0" />
+                </Link>
+
+                {/* All Products Price List */}
+                <Link
+                  href="/all-products-price-list"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-2.5 py-2 text-[13px] font-bold rounded-xl transition-colors bg-rose-50/60 border border-rose-100 text-slate-900"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-rose-100/90 text-red-500 flex items-center justify-center shrink-0">
+                    <Lock size={14} />
+                  </div>
+                  <span className="flex-1 truncate">
+                    All Products Price List
+                  </span>
                 </Link>
               </div>
             )}
