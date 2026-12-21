@@ -132,20 +132,21 @@ export default function OrderCard({ order }) {
           </div>
         </div>
 
-        {/* NEW: expiry warning / renew button */}
+        {/* NEW: expiry warning / renew button
         <RenewalAlert
           unpaid={unpaidRenewal}
           onPay={setPayTarget}
           onViewRenewals={() => setDrawerOpen(true)}
         />
 
-        {/* NEW: renewal summary (collapsible, latest 3, view all -> drawer) */}
+        NEW: renewal summary (collapsible, latest 3, view all -> drawer)
         <RenewalSummary
           renewals={renewals}
           currency={currency}
           onViewAll={() => setDrawerOpen(true)}
           onPay={setPayTarget}
         />
+        */}
 
         {/* footer row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-100">
@@ -229,7 +230,7 @@ export default function OrderCard({ order }) {
         </div>
       </div>
 
-      {/* modal + drawer */}
+      {/* modal + drawer
       <RenewModal
         open={!!payTarget}
         onOpenChange={(o) => !o && setPayTarget(null)}
@@ -247,6 +248,7 @@ export default function OrderCard({ order }) {
           setPayTarget(r);
         }}
       />
+      */}
     </div>
   );
 }

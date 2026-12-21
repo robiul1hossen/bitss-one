@@ -8,7 +8,12 @@ import { useInView } from "@/hooks/useInView";
 // ─── Stack Logo SVGs (WordPress, Windows, JavaScript, Server) ─────────────────
 function WordPressLogo({ className = "w-5 h-5", style }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} style={style}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      style={style}
+    >
       <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1.087 18.777L6.47 6.425a9.497 9.497 0 0 1 4.443-1.113c.89 0 1.748.125 2.56.353l-2.56 13.112zm4.195-1.248l3.195-9.35c.95 1.12 1.547 2.535 1.67 4.077-.123.63-.448 1.95-1.025 3.024l-3.84 2.249zm-8.495-3.07L2.43 8.35a9.475 9.475 0 0 1 4.183-1.921zm10.74-9.336c.03.18.045.37.045.57 0 1.34-.69 2.56-1.74 3.23l-3.21-9.15c2.19.86 3.97 2.45 4.905 5.35zM12 21.6A9.6 9.6 0 1 1 21.6 12 9.61 9.61 0 0 1 12 21.6z" />
     </svg>
   );
@@ -16,7 +21,12 @@ function WordPressLogo({ className = "w-5 h-5", style }) {
 
 function WindowsLogo({ className = "w-4.5 h-4.5", style }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} style={style}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      style={style}
+    >
       <path d="M0 3.449L9.75 2.1v9.451H0V3.449zm10.949-1.573L24 0v11.551H10.949V1.876zM0 12.6h9.75V22.05L0 20.701V12.6zm10.949 0H24V24l-13.051-1.875V12.6z" />
     </svg>
   );
@@ -24,7 +34,12 @@ function WindowsLogo({ className = "w-4.5 h-4.5", style }) {
 
 function JavaScriptLogo({ className = "w-4.5 h-4.5", style }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} style={style}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      style={style}
+    >
       <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034-1.2.03-2.101.555-2.626 1.426-.765 1.29-.405 3.03.885 3.75 1.35.795 2.506.946 2.761 1.606.255.66-.18 1.155-1.29 1.185-.886.015-1.471-.345-1.921-.93l-1.815 1.05c.345.69.75 1.185 1.305 1.53 1.095.66 2.716.735 3.841.226 1.17-.525 1.74-1.44 1.88-2.439v-.004zm-8.882-6.526h-2.146v7.351c0 1.395-.12 2.16-.72 2.655-.585.48-1.47.45-2.07.24-.39-.15-.72-.375-.975-.69-.21-.24-.36-.48-.48-.735l1.86-1.14c.12.21.24.405.42.54.24.165.6.27.9.15.345-.135.45-.495.45-1.17v-7.201H9.885v-1.92h3.267v1.92z" />
     </svg>
   );
@@ -32,7 +47,16 @@ function JavaScriptLogo({ className = "w-4.5 h-4.5", style }) {
 
 function ServerLogo({ className = "w-4.5 h-4.5", style }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={style}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+    >
       <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
       <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
       <line x1="6" x2="6.01" y1="6" y2="6" />
@@ -52,7 +76,11 @@ function JSBadgeLogo({ className = "w-3.5 h-3.5 text-white" }) {
 
 function ReactBadgeLogo({ className = "w-3.5 h-3.5 text-white" }) {
   return (
-    <svg viewBox="-11.5 -10.23 23 20.46" fill="currentColor" className={className}>
+    <svg
+      viewBox="-11.5 -10.23 23 20.46"
+      fill="currentColor"
+      className={className}
+    >
       <circle cx="0" cy="0" r="2.05" />
       <g stroke="currentColor" strokeWidth="1.2" fill="none">
         <ellipse rx="11" ry="4.2" />
@@ -97,11 +125,31 @@ function HtmlBadgeLogo({ className = "w-3.5 h-3.5 text-white" }) {
 
 const BITSS_C_BADGES = [
   { name: "JS", bg: "bg-[#F59E0B]", darkColor: "#B45309", Icon: JSBadgeLogo },
-  { name: "REACT", bg: "bg-[#0284C7]", darkColor: "#0369A1", Icon: ReactBadgeLogo },
-  { name: "NODE", bg: "bg-[#16A34A]", darkColor: "#15803D", Icon: NodeBadgeLogo },
+  {
+    name: "REACT",
+    bg: "bg-[#0284C7]",
+    darkColor: "#0369A1",
+    Icon: ReactBadgeLogo,
+  },
+  {
+    name: "NODE",
+    bg: "bg-[#16A34A]",
+    darkColor: "#15803D",
+    Icon: NodeBadgeLogo,
+  },
   { name: "PHP", bg: "bg-[#6366F1]", darkColor: "#4338CA", Icon: PhpBadgeLogo },
-  { name: "ASTRO", bg: "bg-[#8B5CF6]", darkColor: "#6D28D9", Icon: AstroBadgeLogo },
-  { name: "HTML", bg: "bg-[#EA580C]", darkColor: "#C2410C", Icon: HtmlBadgeLogo },
+  {
+    name: "ASTRO",
+    bg: "bg-[#8B5CF6]",
+    darkColor: "#6D28D9",
+    Icon: AstroBadgeLogo,
+  },
+  {
+    name: "HTML",
+    bg: "bg-[#EA580C]",
+    darkColor: "#C2410C",
+    Icon: HtmlBadgeLogo,
+  },
 ];
 
 // ─── Resolve Stack Info & Unified Color Accent per Product (Official Brand Colors) ───
@@ -129,7 +177,9 @@ export function resolveStack(product) {
   if (
     id === 74 ||
     slug.includes("bitss-c") ||
-    (name.includes("bitss c") && !name.includes("pack") && !name.includes("suite"))
+    (name.includes("bitss c") &&
+      !name.includes("pack") &&
+      !name.includes("suite"))
   ) {
     return {
       type: "bitss-c",
@@ -148,10 +198,13 @@ export function resolveStack(product) {
   // Windows & Web Suite (Bundle)
   if (
     id === 27 ||
-    (name.includes("windows") && (name.includes("web") || name.includes("wordpress"))) ||
+    (name.includes("windows") &&
+      (name.includes("web") || name.includes("wordpress"))) ||
     slug.includes("web-windows") ||
     ((name.includes("windows") || slug.includes("windows")) &&
-      (name.includes("web") || slug.includes("web") || name.includes("wordpress")))
+      (name.includes("web") ||
+        slug.includes("web") ||
+        name.includes("wordpress")))
   ) {
     return {
       type: "win-web",
@@ -168,7 +221,11 @@ export function resolveStack(product) {
   }
 
   // JavaScript Stack (Official JS Gold/Amber)
-  if (name.includes("javascript") || slug.includes("javascript") || name.includes("js")) {
+  if (
+    name.includes("javascript") ||
+    slug.includes("javascript") ||
+    name.includes("js")
+  ) {
     return {
       type: "js",
       label: "JavaScript",
@@ -185,6 +242,7 @@ export function resolveStack(product) {
 
   // Pure Windows Stack (Official Windows Blue)
   if (
+    product.id === 25 ||
     name.includes("windows") ||
     slug.includes("windows") ||
     product.is_usb ||
@@ -208,7 +266,11 @@ export function resolveStack(product) {
   }
 
   // Server Stack
-  if (name.includes("server") || slug.includes("server") || slug.includes("ps-")) {
+  if (
+    name.includes("server") ||
+    slug.includes("server") ||
+    slug.includes("ps-")
+  ) {
     return {
       type: "server",
       label: "Server Security",
@@ -254,7 +316,10 @@ export function getProductSubHeading(product) {
   if (
     id === 23 ||
     slug === "bitss-vwar-website-database-protection-for-wordpress" ||
-    (name.includes("vwar") && name.includes("wordpress") && !name.includes("pack") && !name.includes("bundle"))
+    (name.includes("vwar") &&
+      name.includes("wordpress") &&
+      !name.includes("pack") &&
+      !name.includes("bundle"))
   ) {
     return "Website Database & Malware  Protection for WordPress";
   }
@@ -262,8 +327,13 @@ export function getProductSubHeading(product) {
   // 2. BITSS VWAR for Windows
   if (
     id === 25 ||
-    slug === "bitss-vwar-malware-intrusion-protection-digital-version-for-windows-device" ||
-    (name.includes("vwar") && name.includes("windows") && !slug.includes("retail") && !name.includes("pack") && !name.includes("suite"))
+    slug ===
+      "bitss-vwar-malware-intrusion-protection-digital-version-for-windows-device" ||
+    (name.includes("vwar") &&
+      name.includes("windows") &&
+      !slug.includes("retail") &&
+      !name.includes("pack") &&
+      !name.includes("suite"))
   ) {
     return "Malware - Intrusion Protection For Windows Device";
   }
@@ -272,7 +342,10 @@ export function getProductSubHeading(product) {
   if (
     id === 24 ||
     slug === "bitss-wap-internal-firewall-for-website-database" ||
-    (name.includes("wap") && (name.includes("wordpress") || slug.includes("internal-firewall-for-website-database")) && !name.includes("pack"))
+    (name.includes("wap") &&
+      (name.includes("wordpress") ||
+        slug.includes("internal-firewall-for-website-database")) &&
+      !name.includes("pack"))
   ) {
     return "Admin Access Protection and Internal Firewall for website database";
   }
@@ -280,8 +353,11 @@ export function getProductSubHeading(product) {
   // 4. BITSS WAP for JavaScript
   if (
     id === 39 ||
-    slug === "bitss-wap-advanced-built-in-internal-firewall-providing-maximum-protection-for-javascript" ||
-    (name.includes("wap") && (name.includes("javascript") || name.includes("js")) && !name.includes("pack"))
+    slug ===
+      "bitss-wap-advanced-built-in-internal-firewall-providing-maximum-protection-for-javascript" ||
+    (name.includes("wap") &&
+      (name.includes("javascript") || name.includes("js")) &&
+      !name.includes("pack"))
   ) {
     return "Admin Access Protection and Internal Firewall for website database";
   }
@@ -307,12 +383,20 @@ export function getProductSubHeading(product) {
   }
 
   // Retail Pack (ID 28)
-  if (id === 28 || name.includes("retail pack") || slug.includes("retail-pack")) {
+  if (
+    id === 28 ||
+    name.includes("retail pack") ||
+    slug.includes("retail-pack")
+  ) {
     return "Offline Advanced Windows Device Protection (Designed for Windows Laptop & Desktop Device)";
   }
 
   // Bundle: BITSS Advanced Web Database Security Pack (ID 26)
-  if (id === 26 || name.includes("advanced web database") || slug.includes("advanced-web-database")) {
+  if (
+    id === 26 ||
+    name.includes("advanced web database") ||
+    slug.includes("advanced-web-database")
+  ) {
     return (
       <span className="block">
         <span className="block font-bold text-slate-900 mb-1">
@@ -321,14 +405,20 @@ export function getProductSubHeading(product) {
         <span className="block font-semibold text-slate-700 text-[13px] sm:text-[13.5px] leading-relaxed space-y-0.5">
           <span className="block">• 1x BITSS WAP for WordPress</span>
           <span className="block">• 1x BITSS VWAR for WordPress</span>
-          <span className="block">• 1x BITSS C Contact Form Protection (Any Website)</span>
+          <span className="block">
+            • 1x BITSS C Contact Form Protection (Any Website)
+          </span>
         </span>
       </span>
     );
   }
 
   // Bundle: BITSS Web & Windows Protection Suite (ID 27)
-  if (id === 27 || name.includes("web & windows") || slug.includes("web-windows")) {
+  if (
+    id === 27 ||
+    name.includes("web & windows") ||
+    slug.includes("web-windows")
+  ) {
     return (
       <span className="block">
         <span className="block font-bold text-slate-900 mb-1">
@@ -338,7 +428,9 @@ export function getProductSubHeading(product) {
           <span className="block">• 1x BITSS WAP for WordPress</span>
           <span className="block">• 1x BITSS VWAR for WordPress</span>
           <span className="block">• 1x BITSS VWAR for Windows Devices</span>
-          <span className="block">• 1x BITSS C Contact Form Protection (Any Website)</span>
+          <span className="block">
+            • 1x BITSS C Contact Form Protection (Any Website)
+          </span>
         </span>
       </span>
     );
@@ -361,7 +453,9 @@ export default function ProductCard({ product, i, className = "" }) {
   const isBitssC =
     prodId === 74 ||
     prodSlug.includes("bitss-c") ||
-    (prodName.includes("bitss c") && !prodName.includes("pack") && !prodName.includes("suite"));
+    (prodName.includes("bitss c") &&
+      !prodName.includes("pack") &&
+      !prodName.includes("suite"));
 
   const isWebAndWindows =
     prodId === 27 ||
@@ -403,7 +497,7 @@ export default function ProductCard({ product, i, className = "" }) {
       />
 
       {/* Top Header: Index on left, Stack Label on right above corner */}
-      <div className="flex items-start justify-between gap-2 sm:gap-3 mb-3.5 min-h-[32px]">
+      <div className="flex items-start justify-between gap-2 sm:gap-3 mb-3.5 min-h-8">
         <p
           className={`font-mono text-[11px] font-semibold tracking-widest transition-colors duration-300 pt-1 shrink-0 ${hov ? "font-bold" : "text-slate-300"}`}
           style={{ color: hov ? stack.accent : undefined }}
@@ -567,7 +661,10 @@ export default function ProductCard({ product, i, className = "" }) {
                     style={{ backgroundColor: "#991b1b" }}
                     title="USB"
                   >
-                    <Usb className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-white" strokeWidth={2.2} />
+                    <Usb
+                      className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-white"
+                      strokeWidth={2.2}
+                    />
                   </div>
 
                   {/* USB Label */}

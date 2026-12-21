@@ -15,6 +15,7 @@ import {
   Loader2,
   Wallet,
 } from "lucide-react";
+import Header from "./Header";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -130,32 +131,12 @@ export default function OrderDetailsInner() {
           <div className="bg-white rounded-2xl border border-slate-200 text-sm text-gray-800 overflow-hidden">
             <div className="px-4 sm:px-8 py-6">
               {/* Header */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pb-4 mb-4 border-b border-gray-100">
-                <div className="text-center sm:text-left">
-                  <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-0.5">
-                    Invoice
-                  </h1>
-                  <p className="text-xs text-gray-500 font-mono">
-                    #{order?.order_number}
-                  </p>
-                </div>
-                <div className="flex flex-col items-center sm:items-end gap-1">
-                  <span
-                    className={`text-white px-3 py-1 text-xs font-bold rounded-full ${
-                      status === "Paid" ? "bg-green-500" : "bg-red-500"
-                    }`}
-                  >
-                    {status}
-                  </span>
-                  {isCryptoPayment && (
-                    <span className="text-[11px] text-gray-500">
-                      Paid with {crypto?.currency || "SPUMP"} on{" "}
-                      {crypto?.network || "Solana"}
-                    </span>
-                  )}
-                </div>
-              </div>
-
+              <Header
+                order={order}
+                crypto={crypto}
+                status={status}
+                isCryptoPayment={isCryptoPayment}
+              />
               {/* Invoice Meta Grid */}
               <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2.5  bg-gray-50 rounded-xl p-3 mb-6 text-xs border border-gray-100">
                 <div>

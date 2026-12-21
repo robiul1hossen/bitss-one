@@ -104,7 +104,7 @@ SUMMARY OF UPDATES, ENHANCEMENTS & BUG FIXES IMPLEMENTED TODAY:
     - Link: https://bitss.one/products/bitss-vwar-usb-flash-memory-key-protection-self-installation
   * Retail Pack (Windows Device):
     - Text: "FOR IMMEDIATE WINDOW DEVICE PROTECTION — BUY <br /> ONLINE PRODUCT FOR INSTANT DOWNLOAD."
-    - Link: https://bitss.one/products/bitss-vwar-for-windows-device
+    - Link: https://bitss.one/products/bitss-vwar-full-metal-all-drive-protection
   * Refined Polish:
     - Removed download icon from all banners for a cleaner, unified typography-focused look.
     - Added line break after "BUY" on the Retail Pack banner for balanced layout.

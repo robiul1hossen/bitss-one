@@ -461,7 +461,7 @@ export default function ProductImageGrid({ images, productName, product }) {
 
             {/* Right: Animated Branded CTA Button in Outfit */}
             <Link
-              href="https://bitss.one/products/bitss-vwar-for-windows-device"
+              href="https://bitss.one/products/bitss-vwar-full-metal-all-drive-protection"
               target="_blank"
               rel="noopener noreferrer"
               className="relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#70C041] hover:bg-[#5ca530] text-white font-['Outfit'] font-black text-[13px] sm:text-[13.5px] uppercase tracking-wider animate-cta-pulse transition-all shrink-0 cursor-pointer group/cta self-start lg:self-auto"
