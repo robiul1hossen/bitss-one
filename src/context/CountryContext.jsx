@@ -29,7 +29,7 @@ export function CountryProvider({ children }) {
   // Same initial values on server and client, so hydration matches
   const [selectedCountry, setSelectedCountry] = useState(defaultCountry);
   const [hasChosen, setHasChosen] = useState(false);
-  const [isReady, setIsReady] = useState(false); // true once localStorage was read
+  const [isReady, setIsReady] = useState(false);
 
   // After mount: load the saved country from localStorage
   useEffect(() => {

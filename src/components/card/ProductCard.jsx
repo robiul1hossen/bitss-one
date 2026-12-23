@@ -243,6 +243,9 @@ export function resolveStack(product) {
   // Pure Windows Stack (Official Windows Blue)
   if (
     product.id === 25 ||
+    product.id === 125 ||
+    slug === "bitss-vwar-core-enforced-protection-for-drive-c" ||
+    (name.includes("vwar") && name.includes("core")) ||
     name.includes("windows") ||
     slug.includes("windows") ||
     product.is_usb ||
@@ -335,7 +338,16 @@ export function getProductSubHeading(product) {
       !name.includes("pack") &&
       !name.includes("suite"))
   ) {
-    return "Malware - Intrusion Protection For Windows Device";
+    return "Blocks lateral infections from D:, E:, F:, and removable drives before they can hit your C: system drive.";
+  }
+
+  // BITSS VWAR Core: Enforced Protection for Drive C:
+  if (
+    id === 125 ||
+    slug === "bitss-vwar-core-enforced-protection-for-drive-c" ||
+    (name.includes("vwar") && name.includes("core"))
+  ) {
+    return "Stops direct hits and cross-drive infections from D:, E:, F:, isolating threats for destruction before C: is touched.";
   }
 
   // 3. BITSS WAP for WordPress

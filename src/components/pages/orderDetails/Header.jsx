@@ -1,6 +1,11 @@
 import React from "react";
 
-export default function Header(order, status, isCryptoPayment, crypto) {
+export default function Header({
+  order,
+  paymentStatus,
+  isCryptoPayment,
+  crypto,
+}) {
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pb-4 mb-4 border-b border-gray-100">
       <div className="text-center sm:text-left">
@@ -14,10 +19,10 @@ export default function Header(order, status, isCryptoPayment, crypto) {
       <div className="flex flex-col items-center sm:items-end gap-1">
         <span
           className={`text-white px-3 py-1 text-xs font-bold rounded-full ${
-            status === "Paid" ? "bg-green-500" : "bg-red-500"
+            paymentStatus === "Paid" ? "bg-green-500" : "bg-red-500"
           }`}
         >
-          {status}
+          {paymentStatus}
         </span>
         {isCryptoPayment && (
           <span className="text-[11px] text-gray-500">

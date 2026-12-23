@@ -46,12 +46,15 @@ export default function OrderDetailsInner() {
     staleTime: 1000 * 60 * 2,
   });
 
+  // console.log(data.data.payment_status);
+
   const order = data?.data ?? null;
   const hasBankInfo = order?.payment_method === "bank_transfer";
   const hasCredentials = order?.software_credentials.length > 0;
   const bankInfo = order?.country?.bank_informations[0];
 
-  const status = order?.payment_status === "unpaid" ? "Unpaid" : "Paid";
+  const paymentStatus = order?.payment_status === "unpaid" ? "Unpaid" : "Paid";
+  // console.log(status);
 
   const additionalCharge = Number(order?.additional_charge) ?? 0;
   const processingFee = Number(additionalCharge.toFixed(2)) ?? 0;
@@ -134,7 +137,7 @@ export default function OrderDetailsInner() {
               <Header
                 order={order}
                 crypto={crypto}
-                status={status}
+                paymentStatus={paymentStatus && paymentStatus}
                 isCryptoPayment={isCryptoPayment}
               />
               {/* Invoice Meta Grid */}

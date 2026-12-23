@@ -170,11 +170,11 @@ export default function OrderCard({ order }) {
                 </span>
               </>
             )}
-            {paidCount > 0 && (
+            {/* {paidCount > 0 && (
               <span className="text-[10.5px] font-bold border border-slate-200 bg-slate-50 text-slate-600 px-2.5 py-0.5 rounded-full">
                 Renewed {paidCount}×
               </span>
-            )}
+            )} */}
           </div>
 
           <div className="flex items-center gap-2 flex-wrap justify-end">

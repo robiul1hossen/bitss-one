@@ -18,10 +18,17 @@ export const digitalProducts = [
     href: "/products/bitss-vwar-for-wordpress",
   },
   {
-    name: "BITSS VWAR Full Metal : All-Drive Protection",
+    // name: "BITSS VWAR Full Metal : All-Drive Protection",
+    name: "BITSS VWAR Full Metal Protection for Drives D : E : F.",
     description: "Real-time anti-malware protection for Windows devices",
     price: "€9.50",
-    href: "/products/bitss-vwar-full-metal-all-drive-protection",
+    href: "/products/bitss-vwar-full-metal-protection-for-drives-d-e-f",
+  },
+  {
+    name: "BITSS VWAR Core: Enforced Protection for Drive C:",
+    description: "Stops direct hits and cross-drive infections from D:, E:, F:, isolating threats for destruction before C: is touched.",
+    price: "€9.50",
+    href: "/products/bitss-vwar-core-enforced-protection-for-drive-c",
   },
   {
     name: "BITSS C - Contact Page Protection",

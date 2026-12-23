@@ -7,7 +7,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
-  const [isLoading, setIsLoading] = useState(true); // true until localStorage is checked
+  const [isLoading, setIsLoading] = useState(true);
 
   // On mount — rehydrate from localStorage
   useEffect(() => {
@@ -26,7 +26,6 @@ export function AuthProvider({ children }) {
         localStorage.removeItem("bitss_token");
       }
     } catch {
-      // Corrupted storage — clear it
       localStorage.removeItem("bitss_token");
       localStorage.removeItem("bitss_user");
     } finally {
@@ -34,18 +33,9 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  // Call this after successful login
   function saveAuth(responseData) {
-    const accessToken =
-      responseData?.data?.access_token ||
-      responseData?.data?.token ||
-      responseData?.access_token ||
-      responseData?.token ||
-      responseData?.data?.bearer_token;
-    const userData =
-      responseData?.data?.user ||
-      responseData?.user ||
-      responseData?.data;
+    const accessToken = responseData?.data?.access_token;
+    const userData = responseData?.data?.user;
 
     // Save to state
     if (accessToken) {
