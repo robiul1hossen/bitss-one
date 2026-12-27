@@ -47,7 +47,7 @@ export default function Banner() {
           {/* LEFT — Info */}
           <div className="w-full lg:w-1/2">
             {/* Tag */}
-            <div className="mb-5">
+            <div className="my-5">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-100 text-red-600 text-[11px] font-semibold tracking-wide uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                 Get In Touch

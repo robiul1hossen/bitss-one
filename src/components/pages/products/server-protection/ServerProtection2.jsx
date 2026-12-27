@@ -175,25 +175,6 @@ export default function ServerProtection2() {
                 Enterprise
               </SegButton>
             </div>
-
-            <div className="inline-flex rounded-full border border-slate-200 p-1 bg-white">
-              {TERMS.map((t) => (
-                <SegButton
-                  key={t.id}
-                  active={term === t.id}
-                  onClick={() => setTerm(t.id)}
-                >
-                  {t.label}
-                  {t.discount > 0 && (
-                    <span
-                      className={`ml-1.5 ${term === t.id ? "text-white" : "text-red-600"}`}
-                    >
-                      save 10%
-                    </span>
-                  )}
-                </SegButton>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -365,66 +346,23 @@ export default function ServerProtection2() {
                         {plan.tagline}
                       </p>
 
-                      <div className="mt-3">
-                        {/* 1. Base price, line-through */}
-                        {hasDiscount && (
-                          <div
-                            className="text-xs font-medium text-slate-500 line-through leading-none mb-0.5"
-                            style={{ fontVariantNumeric: "tabular-nums" }}
-                          >
-                            {fmt(baseTermPrice)}
-                          </div>
-                        )}
-
-                        {/* 2. Discounted price, bold */}
-                        <div className="flex flex-wrap items-baseline gap-x-1">
-                          <span
-                            className="font-['Outfit',sans-serif] text-xl sm:text-2xl font-bold tracking-tight text-slate-900"
-                            style={{
-                              fontFamily: "'Outfit', sans-serif",
-                              fontVariantNumeric: "tabular-nums",
-                            }}
-                          >
-                            {!hasPrice ? "—" : fmt(finalTermPrice)}
-                          </span>
-                          <span className="text-[11px] text-slate-500 font-medium">
-                            {termUnit}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* 3. Cost per server per month (Individual only) */}
-                      {!isEnterprise &&
-                        hasPrice &&
-                        !isFree &&
-                        activeTerm.months > 1 && (
-                          <div
-                            className="mt-1 text-[11px] text-slate-600 font-medium leading-snug"
-                            style={{ fontVariantNumeric: "tabular-nums" }}
-                          >
-                            {eur(effectiveMonthly)}/server/mo
-                          </div>
-                        )}
-
-                      {/* 4. Saved amount for the full term */}
-                      {hasDiscount && (
-                        <div
-                          className="mt-1 text-[11px] text-slate-600 leading-snug"
-                          style={{ fontVariantNumeric: "tabular-nums" }}
+                      <div className="mt-4">
+                        <Link
+                          href={
+                            mode === "enterprise"
+                              ? `/contact?method=enterprise&count=${qtyForCalc || activeTier?.minQty || 1000}&plan=${encodeURIComponent(plan.name)}`
+                              : `/contact?method=individual&plan=${encodeURIComponent(plan.name)}`
+                          }
+                          className={`inline-block w-full max-w-35 rounded-full py-2 px-4 text-center text-xs font-['Outfit',sans-serif] font-bold tracking-tight transition-all active:scale-95 cursor-pointer ${
+                            isRec
+                              ? "bg-red-600 text-white hover:bg-red-700"
+                              : "border border-slate-300 bg-white text-slate-900 hover:border-red-600 hover:text-red-600 hover:bg-red-50/40"
+                          }`}
+                          style={{ fontFamily: "'Outfit', sans-serif" }}
                         >
-                          <span className="font-bold text-red-600">
-                            (saved {fmt(savedAmount)})
-                          </span>{" "}
-                          in total
-                        </div>
-                      )}
-
-                      {/* Free forever / enterprise server count line */}
-                      {secondaryLine && (
-                        <div className="mt-1 text-[11px] text-slate-500 leading-snug">
-                          {secondaryLine}
-                        </div>
-                      )}
+                          {isFree ? "Get Free Product" : "Get Price"}
+                        </Link>
+                      </div>
                     </th>
                   );
                 })}
@@ -467,44 +405,6 @@ export default function ServerProtection2() {
                 </tr>
               ))}
             </tbody>
-
-            <tfoot>
-              <tr>
-                <td className="sticky left-0 z-10 bg-white px-6 py-4 text-[11px] text-slate-500 leading-relaxed border-r border-slate-200">
-                  <span className="font-semibold text-slate-900">
-                    Free 30-Day Premium Trial:
-                  </span>{" "}
-                  1 trial per server. Auto-reverts to Free at day 30 with zero
-                  downtime.
-                </td>
-
-                {plans.map((plan) => {
-                  const isRec = !!plan.recommended;
-                  return (
-                    <td
-                      key={plan.id}
-                      className={`px-4 py-4 text-center ${
-                        isRec
-                          ? "border-x-2 border-b-2 border-red-600 bg-white"
-                          : "border-r border-slate-200 last:border-r-0"
-                      }`}
-                    >
-                      <Link
-                        href="/contact"
-                        className={`inline-block w-full max-w-35 rounded-full py-2 px-4 text-xs font-['Outfit',sans-serif] font-bold tracking-tight transition-all active:scale-95 cursor-pointer ${
-                          isRec
-                            ? "bg-red-600 text-white hover:bg-red-700"
-                            : "border border-slate-300 bg-white text-slate-900 hover:border-red-600 hover:text-red-600 hover:bg-red-50/40"
-                        }`}
-                        style={{ fontFamily: "'Outfit', sans-serif" }}
-                      >
-                        Get started
-                      </Link>
-                    </td>
-                  );
-                })}
-              </tr>
-            </tfoot>
           </table>
         </div>
 

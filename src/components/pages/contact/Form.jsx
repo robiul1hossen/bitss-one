@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import {
@@ -15,6 +16,7 @@ import {
 } from "lucide-react";
 
 export default function Form() {
+  const searchParams = useSearchParams();
   const [countries, setCountries] = useState([]);
   const [captcha, setCaptcha] = useState({
     token: "",
@@ -39,6 +41,26 @@ export default function Form() {
     error: false,
   });
   const [timestamp, setTimestamp] = useState(0);
+
+  useEffect(() => {
+    const method = searchParams.get("method");
+    const count = searchParams.get("count");
+    const plan = searchParams.get("plan");
+    const planSuffix = plan ? ` - ${plan}` : "";
+    if (method === "individual") {
+      setFormData((prev) => ({
+        ...prev,
+        subject: `Request For Individual Server${planSuffix}`,
+      }));
+    } else if (method === "enterprise") {
+      setFormData((prev) => ({
+        ...prev,
+        subject: count
+          ? `Request For ${count} Enterprise Server${planSuffix}`
+          : `Request For Enterprise Server${planSuffix}`,
+      }));
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     setTimestamp(Date.now());

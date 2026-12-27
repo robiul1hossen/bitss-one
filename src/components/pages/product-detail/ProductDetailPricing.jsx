@@ -14,6 +14,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { buildCheckoutParams } from "@/utils/buildCheckoutParams";
 import { formatPrice } from "@/utils/formatPrice";
+import Link from "next/link";
 
 // ── Duration label ────────────────────────────────────────────────────────────
 function durationLabel(months) {
@@ -661,20 +662,49 @@ export default function ProductDetailPricing({
                 </span>
               </div>
 
-              <button
-                onClick={handleGetProtected}
-                className="flex items-center justify-center gap-2 w-full py-2.5 sm:py-3.5 rounded-lg sm:rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-semibold text-[12.5px] sm:text-[14px] transition-all duration-200 cursor-pointer shadow-sm shadow-red-200"
-              >
-                {isAuthenticated ? (
-                  <>
-                    Proceed to Checkout <ArrowRight size={14} />
-                  </>
-                ) : (
-                  <>
-                    Sign in to Checkout <LogIn size={14} />
-                  </>
-                )}
-              </button>
+              {/* TODO: Remove this  maintenance block if BITSS VWAR Core (ID 125) is ready */}
+              {product?.id === 125 ||
+              product?.slug ===
+                "bitss-vwar-core-enforced-protection-for-drive-c" ? (
+                <>
+                  <div className="mb-4 p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[12px] leading-relaxed">
+                    This product is under maintenance, so meanwhile please buy
+                    <Link
+                      className="cursor-pointer underline"
+                      href="/products/bitss-vwar-full-metal-protection-for-drives-d-e-f"
+                    >
+                      {" "}
+                      BITSS VWAR Full Metal Protection for your D:, E: and F:
+                      drives.
+                    </Link>
+                  </div>
+                  <button
+                    onClick={() =>
+                      router.push(
+                        "/products/bitss-vwar-full-metal-protection-for-drives-d-e-f",
+                      )
+                    }
+                    className="flex items-center justify-center gap-2 w-full py-2.5 sm:py-3.5 rounded-lg sm:rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-semibold text-[12.5px] sm:text-[14px] transition-all duration-200 cursor-pointer shadow-sm shadow-red-200"
+                  >
+                    View Full Metal Protection <ArrowRight size={14} />
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={handleGetProtected}
+                  className="flex items-center justify-center gap-2 w-full py-2.5 sm:py-3.5 rounded-lg sm:rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-semibold text-[12.5px] sm:text-[14px] transition-all duration-200 cursor-pointer shadow-sm shadow-red-200"
+                >
+                  {isAuthenticated ? (
+                    <>
+                      Proceed to Checkout <ArrowRight size={14} />
+                    </>
+                  ) : (
+                    <>
+                      Sign in to Checkout <LogIn size={14} />
+                    </>
+                  )}
+                </button>
+              )}
               <p className="text-center text-[11px] text-slate-400 mt-3">
                 Contact us for custom enterprise pricing
               </p>

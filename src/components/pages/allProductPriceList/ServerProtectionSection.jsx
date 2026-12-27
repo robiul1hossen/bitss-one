@@ -4,19 +4,15 @@ import { useState } from "react";
 import {
   ENTERPRISE_PLANS,
   INDIVIDUAL_PLANS,
-  TERMS,
   VOLUME_TIERS,
 } from "@/utils/serverProtection/data";
-import { eur } from "@/utils/serverProtection/eur";
 import BuyButton from "./BuyButton";
 import PriceTable from "./PriceTable";
 
 export default function ServerProtectionSection() {
   const [mode, setMode] = useState("individual");
-  const [termId, setTermId] = useState("1");
   const [tierId, setTierId] = useState("1000");
 
-  const activeTerm = TERMS.find((t) => t.id === termId) || TERMS[0];
   const activeTier =
     VOLUME_TIERS.find((t) => t.id === tierId) || VOLUME_TIERS[0];
   const plans = mode === "individual" ? INDIVIDUAL_PLANS : ENTERPRISE_PLANS;
@@ -42,33 +38,6 @@ export default function ServerProtectionSection() {
               }`}
             >
               {item.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Billing term tabs: 1 month, 6 months, 12 months */}
-        <div className="inline-flex w-fit flex-wrap rounded-full border border-slate-200 bg-slate-50 p-1">
-          {TERMS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTermId(t.id)}
-              className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-                termId === t.id
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              {t.label}
-              {t.discount > 0 && (
-                <span
-                  className={`ml-1.5 text-[10px] font-bold ${
-                    termId === t.id ? "text-emerald-300" : "text-emerald-700"
-                  }`}
-                >
-                  -{Math.round(t.discount * 100)}%
-                </span>
-              )}
             </button>
           ))}
         </div>
@@ -105,14 +74,14 @@ export default function ServerProtectionSection() {
           mode === "individual"
             ? "Server Protection Plan (Individual)"
             : `Server Protection Plan (${activeTier.label})`,
-          `Price (${activeTerm.label})`,
+          "Action",
         ]}
       >
         {plans.map((plan) => {
           const baseMonthly =
-            mode === "individual" ? plan.monthly : plan.tiers[activeTier.minQty];
-          const effectiveMonthly = baseMonthly * (1 - activeTerm.discount);
-          const totalForTerm = effectiveMonthly * activeTerm.months;
+            mode === "individual"
+              ? plan.monthly
+              : plan.tiers[activeTier.minQty];
           const isFree = baseMonthly === 0;
 
           return (
@@ -136,29 +105,21 @@ export default function ServerProtectionSection() {
                 </span>
                 {mode === "enterprise" && (
                   <span className="mt-1 block text-[11px] font-medium text-slate-500">
-                    {activeTier.label} · {eur(effectiveMonthly)} / server / mo
+                    {activeTier.label}
                   </span>
                 )}
               </td>
 
               <td className="py-4 pl-3 text-right align-middle sm:pl-6">
                 <div className="flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-                  <div className="text-right">
-                    <span className="block whitespace-nowrap text-[15px] font-semibold tabular-nums text-slate-900">
-                      {isFree ? "Free" : eur(totalForTerm)}
-                    </span>
-                    {!isFree && activeTerm.months > 1 && (
-                      <span className="block whitespace-nowrap text-[11px] font-medium tabular-nums text-slate-500">
-                        {eur(effectiveMonthly)} / mo
-                      </span>
-                    )}
-                    {isFree && (
-                      <span className="block whitespace-nowrap text-[11px] font-medium text-slate-500">
-                        Free forever
-                      </span>
-                    )}
-                  </div>
-                  <BuyButton href="/bitss-server-protection" />
+                  <BuyButton
+                    href={
+                      mode === "enterprise"
+                        ? `/contact?method=enterprise&count=${activeTier.minQty}&plan=${encodeURIComponent(plan.name)}`
+                        : `/contact?method=individual&plan=${encodeURIComponent(plan.name)}`
+                    }
+                    label={isFree ? "Get Free Product" : "Get Price"}
+                  />
                 </div>
               </td>
             </tr>

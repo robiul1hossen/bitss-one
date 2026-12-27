@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-export default function BuyButton({ href, primary = false }) {
+export default function BuyButton({ href, primary = false, label = "Buy Now" }) {
   return (
     <Button
       asChild
@@ -14,7 +14,7 @@ export default function BuyButton({ href, primary = false }) {
       }`}
     >
       <Link href={href}>
-        Buy Now
+        {label}
         <ArrowUpRight className="ml-1 size-3.5" />
       </Link>
     </Button>
