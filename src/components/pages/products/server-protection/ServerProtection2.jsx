@@ -350,8 +350,8 @@ export default function ServerProtection2() {
                         <Link
                           href={
                             mode === "enterprise"
-                              ? `/contact?method=enterprise&count=${qtyForCalc || activeTier?.minQty || 1000}&plan=${encodeURIComponent(plan.name)}`
-                              : `/contact?method=individual&plan=${encodeURIComponent(plan.name)}`
+                              ? `/contact?method=enterprise&count=${qtyForCalc || activeTier?.minQty || 1000}&plan=${encodeURIComponent(plan.name)}#contact-form`
+                              : `/contact?method=individual&plan=${encodeURIComponent(plan.name)}#contact-form`
                           }
                           className={`inline-block w-full max-w-35 rounded-full py-2 px-4 text-center text-xs font-['Outfit',sans-serif] font-bold tracking-tight transition-all active:scale-95 cursor-pointer ${
                             isRec

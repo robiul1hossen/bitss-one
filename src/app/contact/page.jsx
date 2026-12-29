@@ -1,5 +1,6 @@
 import Banner from "@/components/pages/contact/Banner";
 import ContactForm from "@/components/pages/contact/ContactForm";
+import { Suspense } from "react";
 
 export const metadata = {
   title: "Contact BITSS | Request a Demo or Talk to a Security Expert",
@@ -20,9 +21,9 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <>
+    <Suspense fallback="Loading...">
       <Banner />
       <ContactForm />
-    </>
+    </Suspense>
   );
 }

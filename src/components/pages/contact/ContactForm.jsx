@@ -2,7 +2,10 @@ import Form from "./Form";
 
 const ContactForm = () => {
   return (
-    <section className="relative py-16 sm:py-20 bg-slate-50 overflow-hidden">
+    <section
+      id="contact-form"
+      className="relative py-16 sm:py-20 bg-slate-50 overflow-hidden scroll-mt-20"
+    >
       {/* sub-grid background */}
       <div
         className="absolute inset-0"

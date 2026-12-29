@@ -115,8 +115,8 @@ export default function ServerProtectionSection() {
                   <BuyButton
                     href={
                       mode === "enterprise"
-                        ? `/contact?method=enterprise&count=${activeTier.minQty}&plan=${encodeURIComponent(plan.name)}`
-                        : `/contact?method=individual&plan=${encodeURIComponent(plan.name)}`
+                        ? `/contact?method=enterprise&count=${activeTier.minQty}&plan=${encodeURIComponent(plan.name)}#contact-form`
+                        : `/contact?method=individual&plan=${encodeURIComponent(plan.name)}#contact-form`
                     }
                     label={isFree ? "Get Free Product" : "Get Price"}
                   />
