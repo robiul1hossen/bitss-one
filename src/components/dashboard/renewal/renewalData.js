@@ -1,4 +1,3 @@
-// Dummy data + helpers. Replace DUMMY_RENEWALS / getRenewalById with real API calls later.
 export const GRACE_DAYS = 7; // user can keep using the product 7 days after expiry, unpaid
 export const FEE_RATE = 0.0947; // card / paypal processing fee (demo)
 export const CRYPTO_DISCOUNT = 0.3; // SPUMP discount (demo)

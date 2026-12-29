@@ -2,9 +2,9 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
-import LicenseTable from "@/components/pages/orderDetails/LicenseTable";
+import LicenseTable from "@/components/pages/order-details/LicenseTable";
 import { formatDate } from "@/utils/orderHelpers";
-import BankPaymentConfirmationDialog from "@/components/dashboard/bankPaymentConfirmation/BankPaymentConfirmationDialog";
+import BankPaymentConfirmationDialog from "@/components/dashboard/bank-payment-confirmation/BankPaymentConfirmationDialog";
 import { useState } from "react";
 import {
   AlertCircle,

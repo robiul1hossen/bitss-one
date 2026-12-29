@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Loader2 } from "lucide-react";
 import Link from "next/link";
-import ProductCard from "@/components/card/ProductCard";
+import ProductCard from "@/components/pages/products/ProductCard";
 import { useCountry } from "@/context/CountryContext";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;

@@ -1,4 +1,4 @@
-import SecurityBasics from "@/components/pages/securityAcademy/securityBasics/SecurityBasics";
+import SecurityBasics from "@/components/pages/securityAcademy/security-basics/SecurityBasics";
 
 export const metadata = {
   title: "Cybersecurity Basics | Firewalls, Attacks & Zero-Day Threats",

@@ -1,4 +1,4 @@
-import ServiceCard from "@/components/card/ServiceCard";
+import ServiceCard from "@/components/pages/home/ServiceCard";
 import { coreServices } from "@/data";
 
 export default function CoreServices() {

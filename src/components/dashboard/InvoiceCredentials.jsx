@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import LicenseTable from "../pages/orderDetails/LicenseTable";
+import LicenseTable from "../pages/order-details/LicenseTable";
 import { useAuth } from "@/context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
@@ -43,7 +43,10 @@ export default function InvoiceCredentials({ invoiceId }) {
               Home
             </Link>
             <ChevronRight size={12} />
-            <Link href="/dashboard" className="hover:text-slate-600 transition-colors">
+            <Link
+              href="/dashboard"
+              className="hover:text-slate-600 transition-colors"
+            >
               Dashboard
             </Link>
             <ChevronRight size={12} />
@@ -71,7 +74,8 @@ export default function InvoiceCredentials({ invoiceId }) {
             LICENSE &amp; <span className="text-red-600">SOFTWARE RECORDS</span>
           </h1>
           <p className="text-slate-500 text-[14px] mt-2 max-w-2xl leading-relaxed">
-            Your unique license keys, deployment folders, documentation manuals, and software packages. Keep your security keys safe.
+            Your unique license keys, deployment folders, documentation manuals,
+            and software packages. Keep your security keys safe.
           </p>
         </div>
 

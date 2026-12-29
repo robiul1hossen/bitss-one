@@ -1,4 +1,4 @@
-import ServerSecurity from "@/components/pages/securityAcademy/serverSecurity/ServerSecurity";
+import ServerSecurity from "@/components/pages/securityAcademy/server-security/ServerSecurity";
 
 export const metadata = {
   title: "Server Security Guide | Firewall, SSH, DNS & Linux Hardening",

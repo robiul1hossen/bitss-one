@@ -1,4 +1,4 @@
-import CryptoCheckout from "@/components/pages/checkout/cryptoCheckout/CryptoCheckout";
+import CryptoCheckout from "@/components/pages/checkout/crypto-checkout/CryptoCheckout";
 import React, { Suspense } from "react";
 
 export default function CryptoPayment() {

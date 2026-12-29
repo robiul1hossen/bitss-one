@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import BandStripeSuccess from "@/components/pages/checkout/success/BandStripeSuccess";
+import BankStripeSuccess from "@/components/pages/checkout/success/BankStripeSuccess";
 
 export default function SuccessPage() {
   return (
@@ -10,7 +10,7 @@ export default function SuccessPage() {
         </div>
       }
     >
-      <BandStripeSuccess />
+      <BankStripeSuccess />
     </Suspense>
   );
 }

@@ -3,20 +3,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useCountry } from "@/context/CountryContext";
-import ProductCard from "@/components/card/ProductCard";
+import ProductCard from "@/components/pages/products/ProductCard";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ChevronRight,
-  Download,
-  Loader2,
-  Package,
-  SlidersHorizontal,
-} from "lucide-react";
+import { ChevronRight, Loader2, SlidersHorizontal } from "lucide-react";
 import CTA from "@/components/shared/CTA";
 import { useEffect, useState } from "react";
-import { fetchProducts } from "./fetchProducts";
-import { fetchCategories } from "./fetchCategories";
+import { fetchProducts } from "../../../utils/fetchProducts";
+import { fetchCategories } from "../../../utils/fetchCategories";
 import { Tag } from "./Tag";
 import ServerProtection2 from "@/components/pages/products/server-protection/ServerProtection2";
 
@@ -138,9 +131,7 @@ function filterDigitalProducts(items = [], tabId) {
           slug.includes("security-pack");
         if (isBundle) return false;
         return (
-          p.category_id === 12 ||
-          name.includes("wap") ||
-          slug.includes("wap")
+          p.category_id === 12 || name.includes("wap") || slug.includes("wap")
         );
       });
     case "c":
@@ -155,7 +146,8 @@ function filterDigitalProducts(items = [], tabId) {
         return (
           p.id === 74 ||
           p.category_id === 14 ||
-          slug === "bitss-c-smart-contact-form-spam-protection-for-any-website" ||
+          slug ===
+            "bitss-c-smart-contact-form-spam-protection-for-any-website" ||
           (name.includes("bitss c") && !name.includes("pack"))
         );
       });
@@ -196,21 +188,19 @@ function filterDigitalProducts(items = [], tabId) {
 function filterPhysicalProductsByTab(items = [], tabId) {
   if (!items || !Array.isArray(items)) return [];
   if (tabId === "all" || !tabId) {
-    return items.filter(
-      (p) => {
-        if (isSelfInstallUsbProduct(p)) return false;
-        return (
-          p.is_usb ||
-          p.category_id === 15 ||
-          p.category_id === 16 ||
-          p.category_id === 32 ||
-          (p.name || "").toLowerCase().includes("usb") ||
-          (p.name || "").toLowerCase().includes("retail") ||
-          (p.slug || "").toLowerCase().includes("usb") ||
-          (p.slug || "").toLowerCase().includes("retail")
-        );
-      }
-    );
+    return items.filter((p) => {
+      if (isSelfInstallUsbProduct(p)) return false;
+      return (
+        p.is_usb ||
+        p.category_id === 15 ||
+        p.category_id === 16 ||
+        p.category_id === 32 ||
+        (p.name || "").toLowerCase().includes("usb") ||
+        (p.name || "").toLowerCase().includes("retail") ||
+        (p.slug || "").toLowerCase().includes("usb") ||
+        (p.slug || "").toLowerCase().includes("retail")
+      );
+    });
   }
   switch (tabId) {
     case "usb":
@@ -237,19 +227,17 @@ function filterPhysicalProductsByTab(items = [], tabId) {
         );
       });
     default:
-      return items.filter(
-        (p) => {
-          if (isSelfInstallUsbProduct(p)) return false;
-          const name = (p.name || "").toLowerCase();
-          return (
-            p.is_usb ||
-            p.category_id === 15 ||
-            p.category_id === 16 ||
-            name.includes("usb") ||
-            name.includes("retail")
-          );
-        }
-      );
+      return items.filter((p) => {
+        if (isSelfInstallUsbProduct(p)) return false;
+        const name = (p.name || "").toLowerCase();
+        return (
+          p.is_usb ||
+          p.category_id === 15 ||
+          p.category_id === 16 ||
+          name.includes("usb") ||
+          name.includes("retail")
+        );
+      });
   }
 }
 
@@ -267,7 +255,7 @@ function filterBundleProductsByTab(items = [], tabId) {
         (p.name || "").toLowerCase().includes("protection suite") ||
         (p.slug || "").toLowerCase().includes("bundle") ||
         (p.slug || "").toLowerCase().includes("security-pack") ||
-        (p.slug || "").toLowerCase().includes("protection-suite")
+        (p.slug || "").toLowerCase().includes("protection-suite"),
     );
   }
   switch (tabId) {
@@ -427,8 +415,7 @@ export default function ProductsPage() {
     (digitalCounts.bundle || 0);
 
   const physicalTotalCount =
-    (physicalCounts.usb || 0) +
-    (physicalCounts.retail || 0);
+    (physicalCounts.usb || 0) + (physicalCounts.retail || 0);
 
   const bundleTotalCount =
     (bundleCounts.special || 0) +
@@ -543,7 +530,7 @@ export default function ProductsPage() {
       `}</style>
 
       {/* ── HERO ── */}
-      <section className="relative overflow-hidden bg-white pt-[96px] sm:pt-[118px] lg:pt-[122px]">
+      <section className="relative overflow-hidden bg-white pt-24 sm:pt-29.5 lg:pt-30.5">
         <div className="dot-grid absolute inset-0 opacity-60" />
         <div className="absolute top-0 inset-x-0 h-1 bg-linear-to-r from-red-600 via-red-500 to-amber-500" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_65%_30%,rgba(254,242,242,0.9)_0%,transparent_70%)]" />
@@ -567,16 +554,16 @@ export default function ProductsPage() {
                 isDigitalCategory
                   ? "text-[#70C041] font-semibold"
                   : isPhysicalCategory
-                  ? "text-[#0078D4] font-semibold"
-                  : "text-red-500 font-semibold"
+                    ? "text-[#0078D4] font-semibold"
+                    : "text-red-500 font-semibold"
               }
             >
               {activeCategory?.name ||
                 (isDigitalCategory
                   ? "Digital Security Products"
                   : isPhysicalCategory
-                  ? "Physical Security Products"
-                  : "All Products")}
+                    ? "Physical Security Products"
+                    : "All Products")}
             </span>
           </nav>
 
@@ -593,17 +580,20 @@ export default function ProductsPage() {
                   DOORSTEP DELIVERY
                 </span>
               ) : (
-                <Tag>{activeCategory ? activeCategory.name : "All Products"}</Tag>
+                <Tag>
+                  {activeCategory ? activeCategory.name : "All Products"}
+                </Tag>
               )}
             </div>
-            <h1
-              className="fu2 font-['Outfit'] font-black leading-[0.98] tracking-tight text-slate-900 mb-3 sm:mb-4 uppercase"
-            >
+            <h1 className="fu2 font-['Outfit'] font-black leading-[0.98] tracking-tight text-slate-900 mb-3 sm:mb-4 uppercase">
               {isDigitalCategory ? (
                 <>
                   <span
                     className="text-[#70C041] block font-black leading-[0.9] tracking-tight text-5xl md:text-7xl"
-                    style={{ fontSize: "clamp(48px, 6vw, 72px)", fontWeight: 900 }}
+                    style={{
+                      fontSize: "clamp(48px, 6vw, 72px)",
+                      fontWeight: 900,
+                    }}
                   >
                     DIGITAL SECURITY
                     <br />
@@ -620,7 +610,10 @@ export default function ProductsPage() {
                 <>
                   <span
                     className="text-[#0078D4] block font-black leading-[0.9] tracking-tight text-5xl md:text-7xl"
-                    style={{ fontSize: "clamp(48px, 6vw, 72px)", fontWeight: 900 }}
+                    style={{
+                      fontSize: "clamp(48px, 6vw, 72px)",
+                      fontWeight: 900,
+                    }}
                   >
                     PHYSICAL SECURITY
                     <br />
@@ -637,7 +630,10 @@ export default function ProductsPage() {
                 <>
                   <span
                     className="block font-black leading-[0.9] tracking-tight text-5xl md:text-7xl text-slate-900"
-                    style={{ fontSize: "clamp(48px, 6vw, 72px)", fontWeight: 900 }}
+                    style={{
+                      fontSize: "clamp(48px, 6vw, 72px)",
+                      fontWeight: 900,
+                    }}
                   >
                     {activeCategory.name
                       .toUpperCase()
@@ -665,7 +661,10 @@ export default function ProductsPage() {
                 <>
                   <span
                     className="block font-black leading-[0.9] tracking-tight text-5xl md:text-7xl text-slate-900"
-                    style={{ fontSize: "clamp(48px, 6vw, 72px)", fontWeight: 900 }}
+                    style={{
+                      fontSize: "clamp(48px, 6vw, 72px)",
+                      fontWeight: 900,
+                    }}
                   >
                     THE COMPLETE
                     <br />
@@ -675,7 +674,8 @@ export default function ProductsPage() {
                     className="text-slate-900 block font-extrabold tracking-normal mt-2 sm:mt-2.5 leading-snug"
                     style={{ fontSize: "clamp(15px, 2vw, 22px)" }}
                   >
-                    Every product purpose-built for a specific attack layer — no overlap, no gaps.
+                    Every product purpose-built for a specific attack layer — no
+                    overlap, no gaps.
                   </span>
                 </>
               )}
@@ -688,7 +688,7 @@ export default function ProductsPage() {
       {isFromAllProducts ? (
         <>
           {/* Main Category Bar */}
-          <div className="category-filter-bar sticky top-[68px] z-40 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-xs py-2 sm:py-2.5">
+          <div className="category-filter-bar sticky top-17 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-xs py-2 sm:py-2.5">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
               <div
                 className="flex items-center overflow-x-auto scrollbar-hide py-1 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth touch-pan-x sm:justify-center flex-nowrap"
@@ -726,7 +726,8 @@ export default function ProductsPage() {
                           : "bg-slate-100 text-slate-500"
                       }`}
                     >
-                      {allTotalCount} {allTotalCount === 1 ? "PRODUCT" : "PRODUCTS"}
+                      {allTotalCount}{" "}
+                      {allTotalCount === 1 ? "PRODUCT" : "PRODUCTS"}
                     </span>
                   </button>
 
@@ -774,7 +775,7 @@ export default function ProductsPage() {
 
           {/* Sub-Category Pill Bar (Dynamically appears when category is selected) */}
           {(isDigitalCategory || isPhysicalCategory || isBundleCategory) && (
-            <div className="sub-category-filter-bar sticky top-[120px] z-30 bg-slate-50/95 backdrop-blur-sm border-b border-slate-200/80 py-1.5 sm:py-2 transition-all">
+            <div className="sub-category-filter-bar sticky top-30 z-30 bg-slate-50/95 backdrop-blur-sm border-b border-slate-200/80 py-1.5 sm:py-2 transition-all">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
                 <div
                   className="w-full overflow-x-auto scrollbar-hide py-0.5 scroll-smooth touch-pan-x"
@@ -786,211 +787,154 @@ export default function ProductsPage() {
                 >
                   <div className="flex w-max min-w-full justify-start sm:justify-center px-2">
                     <div className="inline-flex items-center gap-1 sm:gap-2 bg-white rounded-full border border-slate-200/90 shadow-xs p-1 sm:p-1.5 shrink-0 my-auto flex-nowrap">
-                    {isDigitalCategory &&
-                      DIGITAL_STATIC_MENU.map((item) => {
-                        const isActive = activeDigitalTab === item.id;
-                        const count = digitalCounts[item.id] ?? 0;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={(e) => {
-                              setActiveDigitalTab(item.id);
-                              e.currentTarget.scrollIntoView?.({
-                                behavior: "smooth",
-                                block: "nearest",
-                                inline: "center",
-                              });
-                              scrollToProducts();
-                            }}
-                            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
-                              isActive
-                                ? "bg-red-600 text-white shadow-md shadow-red-600/25"
-                                : "text-slate-800 hover:text-slate-900 hover:bg-slate-50"
-                            }`}
-                          >
-                            <span className="font-['Outfit'] font-black text-[12px] sm:text-[13px] tracking-tight whitespace-nowrap uppercase">
-                              {item.label}
-                            </span>
-                            <span
-                              className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap uppercase ${
+                      {isDigitalCategory &&
+                        DIGITAL_STATIC_MENU.map((item) => {
+                          const isActive = activeDigitalTab === item.id;
+                          const count = digitalCounts[item.id] ?? 0;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={(e) => {
+                                setActiveDigitalTab(item.id);
+                                e.currentTarget.scrollIntoView?.({
+                                  behavior: "smooth",
+                                  block: "nearest",
+                                  inline: "center",
+                                });
+                                scrollToProducts();
+                              }}
+                              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
                                 isActive
-                                  ? "bg-white/20 text-white"
-                                  : "bg-slate-100 text-slate-500"
+                                  ? "bg-red-600 text-white shadow-md shadow-red-600/25"
+                                  : "text-slate-800 hover:text-slate-900 hover:bg-slate-50"
                               }`}
                             >
-                              {item.id === "ps"
-                                ? "SUITE"
-                                : `${count} ${count === 1 ? "PRODUCT" : "PRODUCTS"}`}
-                            </span>
-                          </button>
-                        );
-                      })}
+                              <span className="font-['Outfit'] font-black text-[12px] sm:text-[13px] tracking-tight whitespace-nowrap uppercase">
+                                {item.label}
+                              </span>
+                              <span
+                                className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap uppercase ${
+                                  isActive
+                                    ? "bg-white/20 text-white"
+                                    : "bg-slate-100 text-slate-500"
+                                }`}
+                              >
+                                {item.id === "ps"
+                                  ? "SUITE"
+                                  : `${count} ${count === 1 ? "PRODUCT" : "PRODUCTS"}`}
+                              </span>
+                            </button>
+                          );
+                        })}
 
-                    {isPhysicalCategory &&
-                      PHYSICAL_STATIC_MENU.map((item) => {
-                        const isActive = activePhysicalTab === item.id;
-                        const count = physicalCounts[item.id] ?? 0;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={(e) => {
-                              setActivePhysicalTab(item.id);
-                              e.currentTarget.scrollIntoView?.({
-                                behavior: "smooth",
-                                block: "nearest",
-                                inline: "center",
-                              });
-                              scrollToProducts();
-                            }}
-                            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
-                              isActive
-                                ? "bg-red-600 text-white shadow-md shadow-red-600/20"
-                                : "text-slate-800 hover:text-slate-900 hover:bg-slate-50"
-                            }`}
-                          >
-                            <span className="font-['Outfit'] font-black text-[12px] sm:text-[13px] tracking-tight whitespace-nowrap uppercase">
-                              {item.label}
-                            </span>
-                            <span
-                              className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap uppercase ${
+                      {isPhysicalCategory &&
+                        PHYSICAL_STATIC_MENU.map((item) => {
+                          const isActive = activePhysicalTab === item.id;
+                          const count = physicalCounts[item.id] ?? 0;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={(e) => {
+                                setActivePhysicalTab(item.id);
+                                e.currentTarget.scrollIntoView?.({
+                                  behavior: "smooth",
+                                  block: "nearest",
+                                  inline: "center",
+                                });
+                                scrollToProducts();
+                              }}
+                              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
                                 isActive
-                                  ? "bg-white/20 text-white"
-                                  : "bg-slate-100 text-slate-500"
+                                  ? "bg-red-600 text-white shadow-md shadow-red-600/20"
+                                  : "text-slate-800 hover:text-slate-900 hover:bg-slate-50"
                               }`}
                             >
-                              {count} {count === 1 ? "PRODUCT" : "PRODUCTS"}
-                            </span>
-                          </button>
-                        );
-                      })}
+                              <span className="font-['Outfit'] font-black text-[12px] sm:text-[13px] tracking-tight whitespace-nowrap uppercase">
+                                {item.label}
+                              </span>
+                              <span
+                                className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap uppercase ${
+                                  isActive
+                                    ? "bg-white/20 text-white"
+                                    : "bg-slate-100 text-slate-500"
+                                }`}
+                              >
+                                {count} {count === 1 ? "PRODUCT" : "PRODUCTS"}
+                              </span>
+                            </button>
+                          );
+                        })}
 
-                    {isBundleCategory &&
-                      BUNDLE_STATIC_MENU.map((item) => {
-                        const isActive = activeBundleTab === item.id;
-                        const count = bundleCounts[item.id] ?? 0;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={(e) => {
-                              setActiveBundleTab(item.id);
-                              e.currentTarget.scrollIntoView?.({
-                                behavior: "smooth",
-                                block: "nearest",
-                                inline: "center",
-                              });
-                              scrollToProducts();
-                            }}
-                            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
-                              isActive
-                                ? "bg-slate-900 text-white shadow-xs"
-                                : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
-                            }`}
-                          >
-                            <span className="font-['Outfit'] font-bold text-[12px] tracking-tight whitespace-nowrap uppercase">
-                              {item.label}
-                            </span>
-                            <span
-                              className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap uppercase ${
+                      {isBundleCategory &&
+                        BUNDLE_STATIC_MENU.map((item) => {
+                          const isActive = activeBundleTab === item.id;
+                          const count = bundleCounts[item.id] ?? 0;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={(e) => {
+                                setActiveBundleTab(item.id);
+                                e.currentTarget.scrollIntoView?.({
+                                  behavior: "smooth",
+                                  block: "nearest",
+                                  inline: "center",
+                                });
+                                scrollToProducts();
+                              }}
+                              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
                                 isActive
-                                  ? "bg-white/20 text-white"
-                                  : "bg-slate-100 text-slate-500"
+                                  ? "bg-slate-900 text-white shadow-xs"
+                                  : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
                               }`}
                             >
-                              {count} {count === 1 ? "PRODUCT" : "PRODUCTS"}
-                            </span>
-                          </button>
-                        );
-                      })}
+                              <span className="font-['Outfit'] font-bold text-[12px] tracking-tight whitespace-nowrap uppercase">
+                                {item.label}
+                              </span>
+                              <span
+                                className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap uppercase ${
+                                  isActive
+                                    ? "bg-white/20 text-white"
+                                    : "bg-slate-100 text-slate-500"
+                                }`}
+                              >
+                                {count} {count === 1 ? "PRODUCT" : "PRODUCTS"}
+                              </span>
+                            </button>
+                          );
+                        })}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
           )}
         </>
-      ) : (
-        /* Others keep as usual: single menu bar */
-        isDigitalCategory ? (
-          <div className="category-filter-bar sticky top-[68px] z-40 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-sm py-2 sm:py-2.5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-              <div
-                className="w-full overflow-x-auto scrollbar-hide py-1 scroll-smooth touch-pan-x"
-                style={{
-                  scrollbarWidth: "none",
-                  msOverflowStyle: "none",
-                  WebkitOverflowScrolling: "touch",
-                }}
-              >
-                <div className="flex w-max min-w-full justify-start sm:justify-center px-2">
-                  <div className="inline-flex items-center gap-1 sm:gap-2 bg-white rounded-full border border-slate-200/90 shadow-xs p-1 sm:p-1.5 shrink-0 my-auto flex-nowrap">
-                    {DIGITAL_STATIC_MENU.map((item) => {
-                      const isActive = activeDigitalTab === item.id;
-                      const count = digitalCounts[item.id] ?? 0;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={(e) => {
-                            setActiveDigitalTab(item.id);
-                            e.currentTarget.scrollIntoView?.({
-                              behavior: "smooth",
-                              block: "nearest",
-                              inline: "center",
-                            });
-                            scrollToProducts();
-                          }}
-                          className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
-                            isActive
-                              ? "bg-red-600 text-white shadow-md shadow-red-600/25"
-                              : "text-slate-800 hover:text-slate-900 hover:bg-slate-50"
-                          }`}
-                        >
-                          <span className="font-['Outfit'] font-black text-[12px] sm:text-[13px] tracking-tight whitespace-nowrap uppercase">
-                            {item.label}
-                          </span>
-                          <span
-                            className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap uppercase ${
-                              isActive
-                                ? "bg-white/20 text-white"
-                                : "bg-slate-100 text-slate-500"
-                            }`}
-                          >
-                            {item.id === "ps"
-                              ? "SUITE"
-                              : `${count} ${count === 1 ? "PRODUCT" : "PRODUCTS"}`}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : isPhysicalCategory ? (
-          <div className="category-filter-bar sticky top-[68px] z-40 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-sm py-2 sm:py-2.5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-              <div
-                className="flex items-center overflow-x-auto scrollbar-hide py-1 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth touch-pan-x sm:justify-center flex-nowrap"
-                style={{
-                  scrollbarWidth: "none",
-                  msOverflowStyle: "none",
-                  WebkitOverflowScrolling: "touch",
-                }}
-              >
+      ) : /* Others keep as usual: single menu bar */
+      isDigitalCategory ? (
+        <div className="category-filter-bar sticky top-17 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-sm py-2 sm:py-2.5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div
+              className="w-full overflow-x-auto scrollbar-hide py-1 scroll-smooth touch-pan-x"
+              style={{
+                scrollbarWidth: "none",
+                msOverflowStyle: "none",
+                WebkitOverflowScrolling: "touch",
+              }}
+            >
+              <div className="flex w-max min-w-full justify-start sm:justify-center px-2">
                 <div className="inline-flex items-center gap-1 sm:gap-2 bg-white rounded-full border border-slate-200/90 shadow-xs p-1 sm:p-1.5 shrink-0 my-auto flex-nowrap">
-                  {PHYSICAL_STATIC_MENU.map((item) => {
-                    const isActive = activePhysicalTab === item.id;
-                    const count = physicalCounts[item.id] ?? 0;
+                  {DIGITAL_STATIC_MENU.map((item) => {
+                    const isActive = activeDigitalTab === item.id;
+                    const count = digitalCounts[item.id] ?? 0;
                     return (
                       <button
                         key={item.id}
                         type="button"
                         onClick={(e) => {
-                          setActivePhysicalTab(item.id);
+                          setActiveDigitalTab(item.id);
                           e.currentTarget.scrollIntoView?.({
                             behavior: "smooth",
                             block: "nearest",
@@ -998,9 +942,9 @@ export default function ProductsPage() {
                           });
                           scrollToProducts();
                         }}
-                        className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
+                        className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
                           isActive
-                            ? "bg-red-600 text-white shadow-md shadow-red-600/20"
+                            ? "bg-red-600 text-white shadow-md shadow-red-600/25"
                             : "text-slate-800 hover:text-slate-900 hover:bg-slate-50"
                         }`}
                       >
@@ -1014,7 +958,9 @@ export default function ProductsPage() {
                               : "bg-slate-100 text-slate-500"
                           }`}
                         >
-                          {count} {count === 1 ? "Product" : "Products"}
+                          {item.id === "ps"
+                            ? "SUITE"
+                            : `${count} ${count === 1 ? "PRODUCT" : "PRODUCTS"}`}
                         </span>
                       </button>
                     );
@@ -1023,61 +969,114 @@ export default function ProductsPage() {
               </div>
             </div>
           </div>
-        ) : isBundleCategory ? (
-          <div className="category-filter-bar sticky top-[68px] z-40 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-sm py-2 sm:py-2.5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-              <div
-                className="flex items-center overflow-x-auto scrollbar-hide py-1 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth touch-pan-x sm:justify-center flex-nowrap"
-                style={{
-                  scrollbarWidth: "none",
-                  msOverflowStyle: "none",
-                  WebkitOverflowScrolling: "touch",
-                }}
-              >
-                <div className="inline-flex items-center gap-1 sm:gap-2 bg-white rounded-full border border-slate-200/90 shadow-xs p-1 sm:p-1.5 shrink-0 my-auto flex-nowrap">
-                  {BUNDLE_STATIC_MENU.map((item) => {
-                    const isActive = activeBundleTab === item.id;
-                    const count = bundleCounts[item.id] ?? 0;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={(e) => {
-                          setActiveBundleTab(item.id);
-                          e.currentTarget.scrollIntoView?.({
-                            behavior: "smooth",
-                            block: "nearest",
-                            inline: "center",
-                          });
-                          scrollToProducts();
-                        }}
-                        className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
+        </div>
+      ) : isPhysicalCategory ? (
+        <div className="category-filter-bar sticky top-17 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-sm py-2 sm:py-2.5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div
+              className="flex items-center overflow-x-auto scrollbar-hide py-1 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth touch-pan-x sm:justify-center flex-nowrap"
+              style={{
+                scrollbarWidth: "none",
+                msOverflowStyle: "none",
+                WebkitOverflowScrolling: "touch",
+              }}
+            >
+              <div className="inline-flex items-center gap-1 sm:gap-2 bg-white rounded-full border border-slate-200/90 shadow-xs p-1 sm:p-1.5 shrink-0 my-auto flex-nowrap">
+                {PHYSICAL_STATIC_MENU.map((item) => {
+                  const isActive = activePhysicalTab === item.id;
+                  const count = physicalCounts[item.id] ?? 0;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={(e) => {
+                        setActivePhysicalTab(item.id);
+                        e.currentTarget.scrollIntoView?.({
+                          behavior: "smooth",
+                          block: "nearest",
+                          inline: "center",
+                        });
+                        scrollToProducts();
+                      }}
+                      className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
+                        isActive
+                          ? "bg-red-600 text-white shadow-md shadow-red-600/20"
+                          : "text-slate-800 hover:text-slate-900 hover:bg-slate-50"
+                      }`}
+                    >
+                      <span className="font-['Outfit'] font-black text-[12px] sm:text-[13px] tracking-tight whitespace-nowrap uppercase">
+                        {item.label}
+                      </span>
+                      <span
+                        className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap uppercase ${
                           isActive
-                            ? "bg-red-600 text-white shadow-md shadow-red-600/20"
-                            : "text-slate-800 hover:text-slate-900 hover:bg-slate-50"
+                            ? "bg-white/20 text-white"
+                            : "bg-slate-100 text-slate-500"
                         }`}
                       >
-                        <span className="font-['Outfit'] font-bold text-[12px] tracking-tight whitespace-nowrap">
-                          {item.label}
-                        </span>
-                        <span
-                          className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap ${
-                            isActive
-                              ? "bg-white/20 text-white"
-                              : "bg-slate-100 text-slate-500"
-                          }`}
-                        >
-                          {count} {count === 1 ? "Product" : "Products"}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                        {count} {count === 1 ? "Product" : "Products"}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
-        ) : null
-      )}
+        </div>
+      ) : isBundleCategory ? (
+        <div className="category-filter-bar sticky top-17 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-sm py-2 sm:py-2.5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div
+              className="flex items-center overflow-x-auto scrollbar-hide py-1 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth touch-pan-x sm:justify-center flex-nowrap"
+              style={{
+                scrollbarWidth: "none",
+                msOverflowStyle: "none",
+                WebkitOverflowScrolling: "touch",
+              }}
+            >
+              <div className="inline-flex items-center gap-1 sm:gap-2 bg-white rounded-full border border-slate-200/90 shadow-xs p-1 sm:p-1.5 shrink-0 my-auto flex-nowrap">
+                {BUNDLE_STATIC_MENU.map((item) => {
+                  const isActive = activeBundleTab === item.id;
+                  const count = bundleCounts[item.id] ?? 0;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={(e) => {
+                        setActiveBundleTab(item.id);
+                        e.currentTarget.scrollIntoView?.({
+                          behavior: "smooth",
+                          block: "nearest",
+                          inline: "center",
+                        });
+                        scrollToProducts();
+                      }}
+                      className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap active:scale-95 touch-manipulation select-none ${
+                        isActive
+                          ? "bg-red-600 text-white shadow-md shadow-red-600/20"
+                          : "text-slate-800 hover:text-slate-900 hover:bg-slate-50"
+                      }`}
+                    >
+                      <span className="font-['Outfit'] font-bold text-[12px] tracking-tight whitespace-nowrap">
+                        {item.label}
+                      </span>
+                      <span
+                        className={`text-[8.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap ${
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : "bg-slate-100 text-slate-500"
+                        }`}
+                      >
+                        {count} {count === 1 ? "Product" : "Products"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {/* ── PRODUCTS SECTION OR SERVER PROTECTION FULL DETAILS ── */}
       {isDigitalCategory && activeDigitalTab === "ps" ? (
@@ -1109,7 +1108,9 @@ export default function ProductsPage() {
                 >
                   {isMetaCategory ? (
                     <>
-                      {activeDigitalTab === "wap" ? "BITSS WAP INTERNAL FIREWALL" : activeTabLabel}{" "}
+                      {activeDigitalTab === "wap"
+                        ? "BITSS WAP INTERNAL FIREWALL"
+                        : activeTabLabel}{" "}
                       <span className="text-red-600">PRODUCTS</span>
                     </>
                   ) : activeCategory ? (

@@ -1,4 +1,4 @@
-import RansomwareDefense from "@/components/pages/securityAcademy/ransomwareDefense/RansomwareDefense";
+import RansomwareDefense from "@/components/pages/securityAcademy/ransomware-defense/RansomwareDefense";
 
 export const metadata = {
   title: "Ransomware Defense Guide | Prevent, Contain & Recover",

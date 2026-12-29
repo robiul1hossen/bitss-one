@@ -1,4 +1,4 @@
-import WebsiteSecurity from "@/components/pages/securityAcademy/websiteSecurity/WebsiteSecurity";
+import WebsiteSecurity from "@/components/pages/securityAcademy/website-security/WebsiteSecurity";
 
 export const metadata = {
   title: "Website Security Guide | Protect Logins, Admin Pages & WordPress",

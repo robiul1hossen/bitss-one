@@ -10,7 +10,7 @@ import {
   formatDate,
 } from "@/utils/orderHelpers";
 import { formatPrice } from "@/utils/formatPrice";
-import BankPaymentConfirmationDialog from "./bankPaymentConfirmation/BankPaymentConfirmationDialog";
+import BankPaymentConfirmationDialog from "./bank-payment-confirmation/BankPaymentConfirmationDialog";
 import { useState } from "react";
 import RenewalAlert from "./renewal/RenewalAlert";
 import RenewalSummary from "./renewal/RenewalSummary";

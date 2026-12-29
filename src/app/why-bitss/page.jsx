@@ -1,4 +1,4 @@
-import WhyBitssPage from "@/components/pages/whyBitssPage/WhyBitssPage";
+import WhyBitssPage from "@/components/pages/why-bitss-page/WhyBitssPage";
 
 export const metadata = {
   title: "Why BITSS | Built In-House, Managed by Our Own Team",

@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import PrivateRoute from "@/components/shared/PrivateRoute";
 import { Loader2 } from "lucide-react";
-import OrderDetailsInner from "@/components/pages/orderDetails/OrderDetailsInner";
+import OrderDetailsInner from "@/components/pages/order-details/OrderDetailsInner";
 
 export default function OrderDetails() {
   return (

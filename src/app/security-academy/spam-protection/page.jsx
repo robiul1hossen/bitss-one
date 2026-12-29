@@ -1,4 +1,4 @@
-import SpamProtection from "@/components/pages/securityAcademy/spamProtection/SpamProtection";
+import SpamProtection from "@/components/pages/securityAcademy/spam-protection/SpamProtection";
 
 export const metadata = {
   title: "Spam Protection Guide | Stop Contact Form Spam & Bots",

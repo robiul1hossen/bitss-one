@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import ProductsClient from "@/components/pages/products/ProductClient";
-import ProductCat from "@/components/pages/products/ProductCat";
 
 export default function ProductsPage() {
   return (
